@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Dashboard | KL University</title>
+  <script>
+    // Runs before the page is drawn, to avoid a flash of the wrong theme
+    (function () {
+      var saved;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">KL</span>
+      <span>KL University</span>
+    </div>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#clubs">Clubs</a>
+      <a href="#services">Services</a>
+    </nav>
+    <button type="button" class="btn" id="theme-toggle">
+      <span id="theme-icon" aria-hidden="true">🌙</span>
+      <span id="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main id="home">
+    <h1>Smart Campus Dashboard</h1>
+    <p>Announcements, events, clubs and services in one place.</p>
+
+    <section class="dashboard" aria-label="Campus information">
+
+      <article class="card" id="events">
+        <div class="card-inner">
+          <span class="icon" aria-hidden="true">📅</span>
+          <div>
+            <h2>Campus Events</h2>
+            <p>Upcoming technical and cultural events.</p>
+            <details>
+              <summary class="btn">View events</summary>
+              <ul>
+                <li>18 Dec: Tech Talk on Web Accessibility</li>
+                <li>22 Dec: Coding Contest</li>
+                <li>9 Jan: Cultural Evening</li>
+              </ul>
+            </details>
+            <label class="check"><input type="checkbox"> Remind me</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="clubs">
+        <div class="card-inner">
+          <span class="icon" aria-hidden="true">🤝</span>
+          <div>
+            <h2>Student Clubs</h2>
+            <p>Join a community and build new skills.</p>
+            <details>
+              <summary class="btn">View clubs</summary>
+              <ul>
+                <li>Coding Club</li>
+                <li>Robotics Club</li>
+                <li>Photography Club</li>
+              </ul>
+            </details>
+            <label class="check"><input type="checkbox"> I'm interested</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="announcements">
+        <div class="card-inner">
+          <span class="icon" aria-hidden="true">📢</span>
+          <div>
+            <h2>Announcements <span class="badge">New</span></h2>
+            <p>
+              <a href="https://lms.kluniversity.in/mod/forum/view.php?id=143720"
+                 target="_blank" rel="noopener noreferrer">Open announcements on LMS</a>
+              (login required, opens in a new tab)
+            </p>
+            <details>
+              <summary class="btn">View summary</summary>
+              <ul>
+                <li>Check the semester exam schedule.</li>
+                <li>Library timings have been updated.</li>
+              </ul>
+            </details>
+            <label class="check"><input type="checkbox"> Mark as read</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="services">
+        <div class="card-inner">
+          <span class="icon" aria-hidden="true">🏫</span>
+          <div>
+            <h2>Campus Services</h2>
+            <p>Everyday support for students.</p>
+            <details>
+              <summary class="btn">View services</summary>
+              <ul>
+                <li>Library</li>
+                <li>Transport</li>
+                <li>Health Centre</li>
+                <li>Hostel Help Desk</li>
+              </ul>
+            </details>
+            <label class="check"><input type="checkbox"> Save to favourites</label>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+</body>
+</html>
